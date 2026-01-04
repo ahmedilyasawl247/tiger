@@ -7,7 +7,6 @@
   
   <title>Tiger Exchange 247 | Online Cricket Exchange &amp; Betting</title>
   <meta name="description" content="Tigerexcha247 – Trusted licensed sportsbook &amp; casino. Bet on cricket, IPL &amp; football with secure IDs. Fast payouts, 24/7 gaming. Play &amp; win today. Join now!">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tigerexchange247.co/%22%C2%A0/">
   
@@ -15,15 +14,14 @@
     <link href="https://tigerexchange247.co/images/favicon.ico%22" loading="lazy" rel="icon">
     <link rel="icon" type="image/png" href="https://tigerexchange247.co/images/favicon.png%22" loading="lazy">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="./Tiger Exchange 247 _ Online Cricket Exchange & Betting_files/bootstrap.min.css" rel="stylesheet">
-    <link href="./Tiger Exchange 247 _ Online Cricket Exchange & Betting_files/style.css" rel="stylesheet">
+    <link href="./bootstrap.min.css" rel="stylesheet">
+    <link href="./style.css" rel="stylesheet">
     <!-- Google tag (gtag.js) -->
    <link rel="stylesheet" href="./Tiger Exchange 247 _ Online Cricket Exchange & Betting_files/all.css">
    <!-- Bootstrap CSS -->
-<link href="./Tiger Exchange 247 _ Online Cricket Exchange & Betting_files/bootstrap(1).min.css" rel="stylesheet">
+<link rel="stylesheet" href="./swiper-bundle.min.css">
 
-<link rel="stylesheet" href="./Tiger Exchange 247 _ Online Cricket Exchange & Betting_files/swiper-bundle.min.css">
-<script src="./Tiger Exchange 247 _ Online Cricket Exchange & Betting_files/swiper-bundle.min.js.download"></script>
+<script src="./swiper-bundle.min.js.download"></script>
 <link
   href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 
@@ -228,6 +226,9 @@ li.whatsapp_button {
   .score-card{
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   /* TV background image */
   background-image:
@@ -240,7 +241,7 @@ li.whatsapp_button {
   /* shape */
   border-radius: 16px;
   margin: 20px;
-  padding: 85px;
+  padding: 48px;
 
   color: #fff;
 
@@ -251,6 +252,18 @@ li.whatsapp_button {
   border: 1px solid rgba(255,255,255,0.18);
 
   transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.score-card-content{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.score-card .container-main{
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
 }
 
 /* top accent line */
@@ -432,11 +445,8 @@ li.whatsapp_button {
 
 @media (min-width: 320px) and (max-width: 480px) {
 
-    .sports-swiper {
-        
-
-     padding: 10px 0px 30px !important;
-
+  .sports-swiper {
+    padding: 10px 0px 30px !important;
  }
 
      }
@@ -455,8 +465,31 @@ li.whatsapp_button {
      }
 
     .sports-swiper {
+      --card-gap: 12px;
+      --card-aspect: 16/9;
+      --card-radius: 12px;
       padding: 10px 10px 30px;
-     
+    }
+
+    .sports-swiper .swiper-wrapper,
+    .provider-swiper .swiper-wrapper {
+      align-items: stretch;
+    }
+
+    .sports-swiper .swiper-slide,
+    .provider-swiper .swiper-slide {
+      display: flex;
+      height: auto;
+    }
+
+    .sport-card,
+    .provider-card {
+      width: 100%;
+      aspect-ratio: var(--card-aspect);
+      object-fit: cover;
+      border-radius: var(--card-radius);
+      box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+      background: #0a0a0a;
     }
 
   
@@ -516,6 +549,78 @@ li.whatsapp_button {
     }
 
      }
+
+
+  .provider-swiper {
+    --card-gap: 12px;
+    --card-aspect: 16/9;
+    --card-radius: 12px;
+    padding: 10px 10px 30px;
+  }
+
+  .provider-swiper .swiper-button-prev,
+  .provider-swiper .swiper-button-next {
+    --swiper-navigation-size: 18px;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .provider-swiper .swiper-button-prev::after,
+  .provider-swiper .swiper-button-next::after {
+    font-weight: 700;
+  }
+
+  .provider-swiper .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .favourites-grid {
+    --card-gap: 12px;
+    --card-aspect: 16/9;
+    --card-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--card-gap);
+    padding: 0 10px 10px;
+  }
+
+  .favourite-card {
+    width: 100%;
+    aspect-ratio: var(--card-aspect);
+    object-fit: cover;
+    border-radius: var(--card-radius);
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+    background: #0a0a0a;
+  }
+
+  @media (max-width: 991px) {
+    .sports-swiper,
+    .provider-swiper,
+    .favourites-grid {
+      --card-gap: 10px;
+    }
+
+    .favourites-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sports-swiper,
+    .provider-swiper,
+    .favourites-grid {
+      --card-gap: 8px;
+    }
+
+    .favourites-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
 
 
 @media (min-width: 320px) and (max-width: 480px) {
@@ -720,21 +825,41 @@ li.whatsapp_button {
     .container-main {
         height: 105px !important;
     }
+    .row-ctm{
+        gap: 10px;
+    }
+    .team{
+        flex: 1 1 45%;
+        max-width: 45%;
+    }
+    .match_status{
+        flex: 0 0 10%;
+        max-width: 10%;
+        font-size: 9px;
+    }
+    .team_name{
+        font-size: 12px;
+    }
+    .curr_inn{
+        font-size: 11px;
+    }
 }
 .row-ctm {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
+        justify-content: space-between;
+        gap: 12px;
         padding: 0px 0;
     }
 .team {
-        flex: 0 0 25%;
-        max-width: 25%;
+        flex: 1 1 40%;
+        max-width: 40%;
         text-align: center;
     }
 .match_status {
-        flex: 0 0 50%;
-        max-width: 50%;
+        flex: 0 0 20%;
+        max-width: 20%;
         text-align: center;
         text-transform: uppercase;
         font-weight: 700;
@@ -754,12 +879,20 @@ li.whatsapp_button {
 .curr_inn {
         font-size: 12px;
         font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
     }
 .team_name {
         text-transform: capitalize;
         font-size: 14px;
         margin: 0;
         font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 .day {
         width: 100%;
@@ -956,92 +1089,71 @@ li.whatsapp_button {
     <span>Our Providers</span>
   </h2>
 </div>
-
-      <div class="logo-slider1">
-  <div class="slide-track1">
-
-    <!-- Original 12 logos -->
-    <img src="./images/01.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="mac88" loading="lazy">
-    <img src="./images/02.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="ezugi" loading="lazy">
-    <img src="./images/03.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="evolution" loading="lazy">
-    <img src="./images/04.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="bet88" loading="lazy">
-    <img src="./images/05.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="royal" loading="lazy">
-    <img src="./images/06.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="aesexy" loading="lazy">
-    <img src="./images/07.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="onetouch" loading="lazy">
-    <img src="./images/08.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="jili" loading="lazy">
-    <img src="./images/09.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="spribe" loading="lazy">
-    <img src="./images/10.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="superova" loading="lazy">
-    <img src="./images/11.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="gamesoft" loading="lazy">
-    <img src="./images/12.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="kingmaker" loading="lazy">
-
-    <!-- Duplicate same 12 logos -->
-    <img src="./images/01.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-    <img src="./images/02.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-    <img src="./images/03.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-    <img src="./images/04.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-    <img src="./images/05.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-    <img src="./images/06.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-    <img src="./images/07.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-    <img src="./images/08.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-    <img src="./images/09.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-    <img src="./images/10.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-    <img src="./images/11.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-    <img src="./images/12.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="">
-
-  </div>
-</div>
+      <div class="provider-swiper swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/01.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="mac88" loading="lazy">
+          </div>
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/02.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="ezugi" loading="lazy">
+          </div>
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/03.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="evolution" loading="lazy">
+          </div>
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/04.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="bet88" loading="lazy">
+          </div>
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/05.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="royal" loading="lazy">
+          </div>
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/06.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="aesexy" loading="lazy">
+          </div>
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/07.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="onetouch" loading="lazy">
+          </div>
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/08.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="jili" loading="lazy">
+          </div>
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/09.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="spribe" loading="lazy">
+          </div>
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/10.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="superova" loading="lazy">
+          </div>
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/11.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="gamesoft" loading="lazy">
+          </div>
+          <div class="swiper-slide">
+            <img class="provider-card" src="./images/12.webp" data-bs-toggle="modal" data-bs-target="#LoginHome" alt="kingmaker" loading="lazy">
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
 
 <div class="newslide">
   <h2 class="animated-title">
     <span>Favourites</span>
   </h2>
 </div>
-                    <div class="row">
-            <div class="col-md-4 col-4">
-                <img class="img-fluid" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/Roulette.webp" alt="casino" loading="lazy">
-            </div>
-            <div class="col-md-4 col-4">
-                <img  class="img-fluid" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/Indian Casino.webp" alt="indian_casino" loading="lazy">
-            </div>
-            <div class="col-md-4 col-4">
-                <img class="img-fluid" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/Teen Patti.webp" alt="teenpatti" loading="lazy">
-            </div>
-            <div class="col-md-4 col-4">
-                <img class="img-fluid" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/Lucky 7.webp" alt="lucky_7" loading="lazy">
-            </div>
-            <div class="col-md-4 col-4">
-                <img class="img-fluid" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/32 Cards.webp" alt="32_cards" loading="lazy">
-            </div>
-            <div class="col-md-4 col-4">
-                <img class="img-fluid" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/Amar Akbar Anthony.webp" alt="aaa" loading="lazy">
-            </div>
-                    <div class="col-md-4 col-4">
-                        <img class="img-fluid" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Chicken Road.webp" alt="Chicken" loading="lazy">
-                    </div>
-                    <div class="col-md-4 col-4">
-                        <img class="img-fluid" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Bollywood Casino.webp" alt="bc" loading="lazy">
-                    </div>
-                    <div class="col-md-4 col-4">
-                        <img class="img-fluid" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/7 Up Down.webp" alt="17" loading="lazy">
-                    </div>
-                     <div class="col-md-4 col-4">
-                        <img class="img-fluid" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Dragon Tiger.webp" alt="dragontiger" loading="lazy">
-                    </div>
-                     <div class="col-md-4 col-4">
-                        <img class="img-fluid" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Andar Bahar.webp" alt="andarbahar" loading="lazy">
-                    </div>
-                     <div class="col-md-4 col-4">
-                        <img  class="img-fluid" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Super Over.webp" alt="Super" loading="lazy">
-                    </div>
-                     <div class="col-md-4 col-4">
-                        <img  class="img-fluid" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Queen Race.webp" alt="Queen Race" loading="lazy">
-                    </div>
-                     <div class="col-md-4 col-4">
-                        <img  class="img-fluid" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Poker.webp" alt="poker" loading="lazy">
-                    </div>
-                     <div class="col-md-4 col-4">
-                        <img  class="img-fluid" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/High Low.webp" alt="High Low" loading="lazy">
-                    </div>
+                    <div class="favourites-grid">
+            <img class="favourite-card" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/Roulette.webp" alt="casino" loading="lazy">
+            <img class="favourite-card" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/Indian Casino.webp" alt="indian_casino" loading="lazy">
+            <img class="favourite-card" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/Teen Patti.webp" alt="teenpatti" loading="lazy">
+            <img class="favourite-card" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/Lucky 7.webp" alt="lucky_7" loading="lazy">
+            <img class="favourite-card" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/32 Cards.webp" alt="32_cards" loading="lazy">
+            <img class="favourite-card" data-bs-toggle="modal" data-bs-target="#LoginHome" src="./images/Amar Akbar Anthony.webp" alt="aaa" loading="lazy">
+            <img class="favourite-card" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Chicken Road.webp" alt="Chicken" loading="lazy">
+            <img class="favourite-card" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Bollywood Casino.webp" alt="bc" loading="lazy">
+            <img class="favourite-card" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/7 Up Down.webp" alt="17" loading="lazy">
+            <img class="favourite-card" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Dragon Tiger.webp" alt="dragontiger" loading="lazy">
+            <img class="favourite-card" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Andar Bahar.webp" alt="andarbahar" loading="lazy">
+            <img  class="favourite-card" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Super Over.webp" alt="Super" loading="lazy">
+            <img  class="favourite-card" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Queen Race.webp" alt="Queen Race" loading="lazy">
+            <img  class="favourite-card" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/Poker.webp" alt="poker" loading="lazy">
+            <img  class="favourite-card" data-toggle="modal" data-bs-target="#LoginHome" data-bs-toggle="modal" src="./images/High Low.webp" alt="High Low" loading="lazy">
                     </div>
                         <br>
 
@@ -1062,8 +1174,8 @@ li.whatsapp_button {
         <!-- Slide 1 -->
         <div class="carousel-item active">
           <div class="score-card h-100 d-flex flex-column justify-content-between">
-            <div class="d-flex justify-content-between align-items-center">
-  
+            <div class="score-card-content">
+ 
     <div class="container-main">
         <div class="row-ctm">
             <div class="team">
@@ -1071,8 +1183,7 @@ li.whatsapp_button {
                 <div class="curr_inn">
                     <span class="run">24/0</span>
                     <span class="over">(9)</span>
-                    <br>
-                        <span class="over">CRR : 2.67 | RRR: 0.0</span>
+                    <span class="over">CRR : 2.67 | RRR: 0.0</span>
                 </div>
             </div>
             <div class="match_status">
@@ -1083,8 +1194,7 @@ li.whatsapp_button {
                 <div class="curr_inn">
                 <span class="run">205/10</span>
                     <span class="over">(75)</span>
-                    <br>
-                        <span class="over">CRR : 2.73 | RRR: 0.0</span>
+                    <span class="over">CRR : 2.73 | RRR: 0.0</span>
                 </div>
             </div>
         </div>
@@ -1105,15 +1215,7 @@ li.whatsapp_button {
       </button>
     </div>
 
-<style>
-.team_name {
-font-size: 10px !important;
-}
-.curr_inn {
-    font-size: 11px !important;
-}
-
-</style>    <!-- ===== DESKTOP: 2 cards per slide ===== -->
+   <!-- ===== DESKTOP: 2 cards per slide ===== -->
     <div id="scoreCarouselDesktop" class="carousel slide d-none d-md-block" data-bs-ride="carousel" data-bs-interval="3000" data-bs-touch="true">
       <div class="carousel-inner">
 
@@ -1126,7 +1228,7 @@ font-size: 10px !important;
 
             <div class="col-md-6">
               <div class="score-card h-100 d-flex flex-column justify-content-between">
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="score-card-content">
 
          <div class="container-main">
         <div class="row-ctm">
@@ -1135,8 +1237,7 @@ font-size: 10px !important;
                 <div class="curr_inn">
                     <span class="run">24/0</span>
                     <span class="over">(9)</span>
-                    <br>
-                        <span class="over">CRR : 2.67 | RRR: 0.0</span>
+                    <span class="over">CRR : 2.67 | RRR: 0.0</span>
                 </div>
             </div>
             <div class="match_status">
@@ -1147,8 +1248,7 @@ font-size: 10px !important;
                 <div class="curr_inn">
                 <span class="run">205/10</span>
                     <span class="over">(75)</span>
-                    <br>
-                        <span class="over">CRR : 2.73 | RRR: 0.0</span>
+                    <span class="over">CRR : 2.73 | RRR: 0.0</span>
                 </div>
             </div>
         </div>
@@ -1163,7 +1263,7 @@ font-size: 10px !important;
             
             <div class="col-md-6">
               <div class="score-card h-100 d-flex flex-column justify-content-between">
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="score-card-content">
                    
                   
                 </div>
@@ -1877,9 +1977,16 @@ function countdown()
 
 
    <script>
-  const swiper = new Swiper('.sports-swiper', {
-    slidesPerView: 4,        // ✅ 4 images default
-    spaceBetween: 8,         // ✅ reduced gap
+  const sharedBreakpoints = {
+    0: { slidesPerView: 2, spaceBetween: 8 },
+    576: { slidesPerView: 3, spaceBetween: 8 },
+    768: { slidesPerView: 3, spaceBetween: 10 },
+    992: { slidesPerView: 4, spaceBetween: 12 }
+  };
+
+  const sportsSwiper = new Swiper('.sports-swiper', {
+    slidesPerView: 4,
+    spaceBetween: 12,
     loop: true,
     speed: 600,
     autoplay: {
@@ -1894,26 +2001,27 @@ function countdown()
       nextEl: '.sports-swiper .swiper-button-next',
       prevEl: '.sports-swiper .swiper-button-prev'
     },
+    breakpoints: sharedBreakpoints
+  });
 
-    // ✅ Responsive behavior
-    breakpoints: {
-      0: {
-        slidesPerView: 3,     // phones
-        spaceBetween: 6
-      },
-      576: {
-        slidesPerView: 3,     // small screens
-        spaceBetween: 8
-      },
-      768: {
-        slidesPerView: 3,     // tablets & up
-        spaceBetween: 10
-      },
-      992: {
-        slidesPerView: 4,     // desktop
-        spaceBetween: 12
-      }
-    }
+  const providerSwiper = new Swiper('.provider-swiper', {
+    slidesPerView: 4,
+    spaceBetween: 12,
+    loop: true,
+    speed: 650,
+    autoplay: {
+      delay: 1800,
+      disableOnInteraction: false
+    },
+    pagination: {
+      el: '.provider-swiper .swiper-pagination',
+      clickable: true
+    },
+    navigation: {
+      nextEl: '.provider-swiper .swiper-button-next',
+      prevEl: '.provider-swiper .swiper-button-prev'
+    },
+    breakpoints: sharedBreakpoints
   });
 </script>
 
